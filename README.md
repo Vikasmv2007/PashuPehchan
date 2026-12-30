@@ -2,7 +2,7 @@
 
 A field guide to 14 Indian cattle and buffalo breeds. Search by name, region, or visible trait, then keep a photo and notes for animals you observe.
 
-**[Open the public field guide](https://vikasmv2007.github.io/PashuPehchan/public/)**
+**[Open the public field guide](https://pashupehchan-three.vercel.app/)**
 
 ## Explore the guide
 
