@@ -7,19 +7,18 @@
 import os
 import random
 import uuid
-from datetime import datetime
-from flask import Flask, render_template, request, redirect, url_for, flash
-from werkzeug.utils import secure_filename
+import secrets
+from flask import Flask, render_template, request, flash
+from PIL import Image, UnidentifiedImageError
 import sqlite3
-import os
 
 # ─────────────────────────────────────────────
 # App Configuration
 # ─────────────────────────────────────────────
 app = Flask(__name__)
-app.secret_key = "cattle_breed_hackathon_2024"
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
-UPLOAD_FOLDER = os.path.join("static", "uploads")
+UPLOAD_FOLDER = os.path.join(app.static_folder, "uploads")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB max upload
@@ -28,10 +27,9 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 
 # ─────────────────────────────────────────────
-# MySQL Connection
-# Update these credentials to match your setup
+# SQLite storage
 # ─────────────────────────────────────────────
-DB_PATH = "cattle_breed_db.sqlite3"
+DB_PATH = os.path.join(app.root_path, "cattle_breed_db.sqlite3")
 
 def init_db():
     """Initialize SQLite database with breeds schema if not exists."""
@@ -227,6 +225,24 @@ def upload():
             flash("Unsupported file type. Please upload JPG, PNG, or WEBP.", "error")
             return render_template("upload.html", result=None, form_data=form_data)
 
+        try:
+            if animal_type not in {"cattle", "buffalo"} or (age and not 0 <= float(age) <= 30):
+                raise ValueError
+        except ValueError:
+            flash("Choose cattle or buffalo and enter an age from 0 to 30 years.", "error")
+            return render_template("upload.html", result=None, form_data=form_data), 400
+
+        formats = {"jpg": "JPEG", "jpeg": "JPEG", "png": "PNG", "webp": "WEBP"}
+        try:
+            with Image.open(file.stream) as image:
+                if image.format != formats[file.filename.rsplit(".", 1)[1].lower()]:
+                    raise ValueError
+                image.verify()
+            file.stream.seek(0)
+        except (UnidentifiedImageError, OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+            flash("Choose a valid JPEG, PNG, or WebP image.", "error")
+            return render_template("upload.html", result=None, form_data=form_data), 400
+
         # Save file with unique name
         ext = file.filename.rsplit(".", 1)[1].lower()
         unique_name = f"{uuid.uuid4().hex}.{ext}"
@@ -269,9 +285,10 @@ def upload():
                     ),
                 )
                 conn.commit()
+            except sqlite3.Error:
+                flash("Result shown, but the record could not be saved.", "warning")
+            finally:
                 conn.close()
-            except Exception as e:
-                print(f"[DB INSERT ERROR] {e}")
         else:
             flash("Database unavailable — result shown but not saved.", "warning")
 
@@ -296,14 +313,12 @@ def breeds():
                 "SELECT * FROM breeds WHERE animal_type='buffalo' ORDER BY breed_name"
             )
             buffalo_list = [dict(row) for row in cursor.fetchall()]
+        except sqlite3.Error:
+            app.logger.exception("Could not load breed library")
+        finally:
             conn.close()
-            
-            if not cattle_list and not buffalo_list:
-                raise Exception("Empty database tables, triggering fallback")
 
-        except Exception as e:
-            print(f"[DB READ ERROR] {e}")
-    else:
+    if not cattle_list and not buffalo_list:
         # Fallback static data so the page always renders during development
         cattle_list = [
             {"breed_name": "Gir", "region": "Gujarat, Rajasthan", "milk_productivity": "10–16 L/day",
@@ -392,4 +407,4 @@ def records():
 # Main
 # ─────────────────────────────────────────────
 if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0", port=5000)
+    app.run()

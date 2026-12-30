@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}PashuPehchan — Indian Cattle and Buffalo Breed Library{% endblock %}
+
+{% block content %}
+
+<!-- ══════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span>🏛️</span> Smart India Hackathon 2024
+    </div>
+    <h1 class="hero-title">
+      Know Your Livestock,<br/>
+      <em>Empower Your Farm</em>
+    </h1>
+    <p class="hero-subtitle">
+      Explore Indian cattle and buffalo breeds, or try the photo upload demo and view a sample breed profile.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('upload') }}" class="btn btn-primary">
+        📷 Upload Animal Photo
+      </a>
+      <a href="{{ url_for('breeds') }}" class="btn btn-outline">
+        Explore Breed Library →
+      </a>
+    </div>
+    </div>
+</section>
+{% endblock %}

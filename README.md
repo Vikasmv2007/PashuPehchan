@@ -1,174 +1,39 @@
-# PashuPehchan — AI Breed Recognition for Indian Cattle & Buffaloes
-**Smart India Hackathon 2024**  
-**Organization:** Ministry of Fisheries, Animal Husbandry & Dairying  
-**Theme:** Agriculture, FoodTech & Rural Development
+# PashuPehchan
 
----
+PashuPehchan is a Flask app for exploring Indian cattle and buffalo breeds. Browse profiles by animal type, native region, physical traits, and milk productivity, or try the photo-to-record workflow built for a Smart India Hackathon prototype.
 
-## Folder Structure
+**How the demo works.** Choose cattle or buffalo and upload a photo. The app selects a sample breed at random from that group, displays its profile, and saves the submission. The photo is used for the preview. Breed names and scores are simulated. A trained image classifier would be needed to identify the animal in the photo.
 
-```
-cattle_breed_app/
-├── app.py                  ← Flask application (routes, prediction logic)
-├── schema.sql              ← MySQL database schema + sample breed data
-├── requirements.txt        ← Python dependencies
-├── README.md               ← This file
-│
-├── templates/
-│   ├── base.html           ← Base layout (navbar, footer, flash messages)
-│   ├── index.html          ← Home / landing page
-│   ├── upload.html         ← Image upload & prediction results page
-│   ├── breeds.html         ← Breed library (cattle & buffalo)
-│   └── records.html        ← Admin records view
-│
-└── static/
-    ├── css/
-    │   └── style.css       ← All styles (no Bootstrap)
-    └── uploads/            ← Uploaded animal images stored here
-```
+## Run locally
 
----
+Use Python 3.12 and run these commands from a terminal.
 
-## Quick Setup
-
-### 1. Prerequisites
-- Python 3.8+
-- MySQL Server 8.0+
-- pip
-
-### 2. Install Dependencies
-
-```bash
-cd cattle_breed_app
-pip install -r requirements.txt
-```
-
-### 3. Set Up MySQL Database
-
-Open MySQL shell and run:
-
-```sql
--- Create and populate database
-SOURCE path/to/cattle_breed_app/schema.sql;
-```
-
-Or run directly from terminal:
-
-```bash
-mysql -u root -p < schema.sql
-```
-
-### 4. Configure Database Credentials
-
-Edit `app.py` lines 34–39:
-
-```python
-DB_CONFIG = {
-    "host":     "localhost",
-    "user":     "root",           # ← Your MySQL username
-    "password": "your_password",  # ← Your MySQL password
-    "database": "cattle_breed_db",
-    "autocommit": True,
-}
-```
-
-### 5. Run the Application
-
-```bash
+```sh
+git clone https://github.com/Vikasmv2007/PashuPehchan.git
+cd PashuPehchan
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Visit: **http://localhost:5000**
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. Open <http://127.0.0.1:5000>.
 
----
+## Try it
 
-## Pages
+1. Open **Breed Library** and switch between cattle and buffalo. Each profile includes the breed’s region and traits.
+2. Open **Upload demo**, select an animal type, and choose a JPEG, PNG, or WebP photo. The request limit is 10 MiB. Location, age, and notes are optional.
+3. Submit the form to see a sample profile. Open **Records** to find the submission, then restart the app to see that the record persists.
 
-| Route       | Description                              |
-|-------------|------------------------------------------|
-| `/`         | Home page — hero, features, team         |
-| `/upload`   | Upload animal photo & get breed result   |
-| `/breeds`   | Breed encyclopedia (cattle & buffalo)    |
-| `/records`  | Admin panel — all submitted records      |
+## Storage and project layout
 
----
+Flask creates `cattle_breed_db.sqlite3` in the project folder on first launch. Photos go in `static/uploads/`. Anyone who can reach the running app can view its records and uploaded photos. Use example photos and notes for demonstrations.
 
-## Sample MySQL Commands
+| Path | Purpose |
+| --- | --- |
+| `app.py` | Flask routes, SQLite storage, sample breed selection, and built-in breed profiles |
+| `templates/` | Home, upload, library, and records pages with a shared layout |
+| `static/css/style.css` | Page styles |
+| `schema.sql` | Earlier MySQL schema and sample data, optional reference for developers |
 
-```sql
--- View all records
-USE cattle_breed_db;
-SELECT * FROM predictions ORDER BY created_at DESC;
-
--- Count by animal type
-SELECT animal_type, COUNT(*) as total FROM predictions GROUP BY animal_type;
-
--- View all cattle breeds
-SELECT breed_name, region, milk_productivity FROM breeds WHERE animal_type='cattle';
-
--- Top predicted breeds
-SELECT predicted_breed, COUNT(*) as count
-FROM predictions
-GROUP BY predicted_breed
-ORDER BY count DESC;
-
--- Average confidence per breed
-SELECT predicted_breed, AVG(confidence_score)*100 as avg_conf
-FROM predictions
-GROUP BY predicted_breed
-ORDER BY avg_conf DESC;
-```
-
----
-
-## Connecting Your CNN Model
-
-In `app.py`, find the `predict_breed()` function (around line 90).  
-Replace the dummy logic with your trained model:
-
-```python
-# Example with TensorFlow/Keras:
-import tensorflow as tf
-import numpy as np
-from PIL import Image
-
-MODEL = tf.keras.models.load_model('models/breed_cnn.h5')
-CATTLE_LABELS = ['Deoni', 'Gir', 'Hallikar', 'Kankrej', 'Ongole',
-                 'Red Sindhi', 'Sahiwal', 'Tharparkar']
-BUFFALO_LABELS = ['Bhadawari', 'Jaffarabadi', 'Murrah',
-                  'Nagpuri', 'Nili-Ravi', 'Surti']
-
-def predict_breed(image_path: str, animal_type: str) -> dict:
-    img = Image.open(image_path).resize((224, 224))
-    arr = np.array(img) / 255.0
-    arr = np.expand_dims(arr, 0)
-    probs = MODEL.predict(arr)[0]
-    labels = CATTLE_LABELS if animal_type == 'cattle' else BUFFALO_LABELS
-    idx = int(np.argmax(probs))
-    return {
-        "breed": labels[idx],
-        "confidence": float(probs[idx]),
-        # ... fetch rest from DB using breed name
-    }
-```
-
----
-
-## Tech Stack
-
-- **Frontend:** HTML5, CSS3 (custom, no Bootstrap)
-- **Backend:** Python 3, Flask
-- **Database:** MySQL
-- **Fonts:** Playfair Display + DM Sans (Google Fonts)
-- **AI Model:** CNN (placeholder — integrate your trained model)
-
----
-
-## Team
-
-| Name          | Role                  |
-|---------------|-----------------------|
-| Priya Sharma  | ML Engineer           |
-| Arjun Mehta   | Backend Developer     |
-| Sneha Patil   | UI/UX Designer        |
-| Rohit Yadav   | Domain Expert         |
+The local app uses Python’s built-in SQLite support. There is no database service to configure.
