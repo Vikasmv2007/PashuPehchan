@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Bhadawari",
+    "type": "buffalo",
+    "region": "UP (Agra, Etawah), MP (Gwalior)",
+    "traits": "Copper/brown tinge body, light-colored chevrons, small-medium size, extremely high milk fat (13%), drought-hardy"
+  },
+  {
+    "name": "Deoni",
+    "type": "cattle",
+    "region": "Karnataka–Maharashtra border (Bidar, Latur)",
+    "traits": "White body with black patches on face/legs (similar to Holstein coloring), medium size, dual-purpose, gentle nature"
+  },
+  {
+    "name": "Gir",
+    "type": "cattle",
+    "region": "Gujarat, Rajasthan, Maharashtra",
+    "traits": "Prominent forehead, pendulous ears, deep red/yellow coat, long curved horns, large dewlap, well-adapted to tropical heat"
+  },
+  {
+    "name": "Hallikar",
+    "type": "cattle",
+    "region": "Karnataka (Hassan, Tumkur)",
+    "traits": "Sharp forward-pointing horns, compact build, light grey, highly energetic, fastest Indian draft breed, nimble on rocky terrain"
+  },
+  {
+    "name": "Jaffarabadi",
+    "type": "buffalo",
+    "region": "Saurashtra region of Gujarat (Gir Forest area)",
+    "traits": "Largest Indian buffalo breed, massive body (600–800 kg), heavy downward-curving horns, black skin, excellent milk fat"
+  },
+  {
+    "name": "Kankrej",
+    "type": "cattle",
+    "region": "Kutch and Banaskantha (Gujarat)",
+    "traits": "Silver/iron-grey coat, large lyre-shaped horns, massive body, very powerful draft animal, known for stamina"
+  },
+  {
+    "name": "Murrah",
+    "type": "buffalo",
+    "region": "Haryana (Rohtak, Hisar), Punjab, Delhi",
+    "traits": "Jet black body, tightly coiled (corkscrew) horns, bulky frame, high milk fat (7–8%), short legs, massive udder"
+  },
+  {
+    "name": "Nagpuri",
+    "type": "buffalo",
+    "region": "Vidarbha region, Maharashtra",
+    "traits": "Black body, white markings, long backward-curving horns, medium build, well-adapted to dry Deccan conditions"
+  },
+  {
+    "name": "Nili-Ravi",
+    "type": "buffalo",
+    "region": "Punjab (Ferozepur, Amritsar) – trans-border breed",
+    "traits": "Black body, white markings on forehead/face/legs/tail tip, large size, wall-eye (blue iris), pendulous ears"
+  },
+  {
+    "name": "Ongole",
+    "type": "cattle",
+    "region": "Andhra Pradesh (Guntur district)",
+    "traits": "Large white/grey frame, pronounced hump, long pendulous ears, extreme heat tolerance, muscular build"
+  },
+  {
+    "name": "Red Sindhi",
+    "type": "cattle",
+    "region": "Sindh region, Punjab, Rajasthan",
+    "traits": "Deep red coat, short-stout build, medium size, tick-resistant skin, adapts well to poor feed conditions"
+  },
+  {
+    "name": "Sahiwal",
+    "type": "cattle",
+    "region": "Punjab (Pakistan border region), Haryana, UP",
+    "traits": "Reddish-brown coat, loose skin, short horns, calm temperament, high heat tolerance, excellent milk fat (5%)"
+  },
+  {
+    "name": "Surti",
+    "type": "buffalo",
+    "region": "Gujarat (Surat, Vadodara, Kheda)",
+    "traits": "Rust-brown/silver-black coat, two white chevron marks on neck, medium size, V-shaped horns, calm temperament"
+  },
+  {
+    "name": "Tharparkar",
+    "type": "cattle",
+    "region": "Rajasthan (Thar Desert), Gujarat",
+    "traits": "White/grey coat, medium size, lyre-shaped horns, extremely drought-tolerant, long legs, efficient water metabolism"
+  }
+]

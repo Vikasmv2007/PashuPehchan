@@ -1,5 +1,40 @@
 # PashuPehchan
 
+A field guide to 14 Indian cattle and buffalo breeds. Search by name, region, or visible trait, then keep a photo and notes for animals you observe.
+
+**[Open the public field guide](https://vikasmv2007.github.io/PashuPehchan/public/)**
+
+## Explore the guide
+
+- Filter the eight cattle and six buffalo profiles by animal group, region, or a feature such as coat colour or horn shape.
+- Open **Visible traits** to compare descriptions drawn from the project’s breed dataset.
+- In **Field notebook**, select a breed or choose **Unknown breed**, add an observation, and optionally attach a JPEG, PNG, or WebP photo up to 5 MB. Breed selection is manual.
+- Photos are resized on the device. Entries persist in browser storage for that site and browser profile. You can delete individual entries. Clearing site data clears the notebook.
+
+## Run the public site
+
+From the repository root, run `python -m http.server 8180 --directory public` and open <http://localhost:8180>. The site uses plain HTML, CSS, and JavaScript. Breed profiles are in `public/assets/breeds.json`.
+
+For Vercel, import this repository with the **Other** framework preset. The checked-in configuration serves `public/` as static files. The Flask prototype below is available separately for local development.
+
+## Test the main workflows
+
+With the static server running, install Playwright in a Python virtual environment and run:
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/public_site.py
+```
+
+The smoke test checks mobile and desktop layouts, breed filtering, trait details, photo attachment, persistence after reload, and deletion. Set `PASHU_URL` to test a deployment or `CHROMIUM` to select an installed Chromium executable.
+
+## Photograph
+
+The Gir bull photograph is by Chovatiyahiren. The resized WebP is distributed under the same license. [Original photograph](https://commons.wikimedia.org/wiki/File:Gir_bull_2.jpg) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+# Local Flask prototype
+
 PashuPehchan is a Flask app for exploring Indian cattle and buffalo breeds. Browse profiles by animal type, native region, physical traits, and milk productivity, or try the photo-to-record workflow built for a Smart India Hackathon prototype.
 
 **How the demo works.** Choose cattle or buffalo and upload a photo. The app selects a sample breed at random from that group, displays its profile, and saves the submission. The photo is used for the preview. Breed names and scores are simulated. A trained image classifier would be needed to identify the animal in the photo.
