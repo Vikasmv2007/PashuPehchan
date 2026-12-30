@@ -1,0 +1,75 @@
+{
+  "classes": [
+    "bhadawari",
+    "gir",
+    "hallikar",
+    "jafarabadi",
+    "kankrej",
+    "malnad-gidda",
+    "mehsana",
+    "murrah",
+    "nagpuri",
+    "nili-ravi",
+    "ongole",
+    "rathi",
+    "red-sindhi",
+    "sahiwal",
+    "surti",
+    "toda"
+  ],
+  "names": {
+    "bhadawari": "Bhadawari",
+    "gir": "Gir",
+    "hallikar": "Hallikar",
+    "jafarabadi": "Jafarabadi",
+    "kankrej": "Kankrej",
+    "malnad-gidda": "Malnad Gidda",
+    "mehsana": "Mehsana",
+    "murrah": "Murrah",
+    "nagpuri": "Nagpuri",
+    "nili-ravi": "Nili-Ravi",
+    "ongole": "Ongole",
+    "rathi": "Rathi",
+    "red-sindhi": "Red Sindhi",
+    "sahiwal": "Sahiwal",
+    "surti": "Surti",
+    "toda": "Toda"
+  },
+  "types": {
+    "bhadawari": "buffalo",
+    "gir": "cow",
+    "hallikar": "cow",
+    "jafarabadi": "buffalo",
+    "kankrej": "cow",
+    "malnad-gidda": "cow",
+    "mehsana": "buffalo",
+    "murrah": "buffalo",
+    "nagpuri": "buffalo",
+    "nili-ravi": "buffalo",
+    "ongole": "cow",
+    "rathi": "cow",
+    "red-sindhi": "cow",
+    "sahiwal": "cow",
+    "surti": "buffalo",
+    "toda": "buffalo"
+  },
+  "model_name": "convnext_tiny.fb_in22k_ft_in1k",
+  "input_size": [
+    3,
+    224,
+    224
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "crop_pct": 0.875,
+  "interpolation": "bicubic",
+  "unsure_threshold": 0.45
+}

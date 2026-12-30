@@ -8,8 +8,16 @@ A field guide to 14 Indian cattle and buffalo breeds. Search by name, region, or
 
 - Filter the eight cattle and six buffalo profiles by animal group, region, or a feature such as coat colour or horn shape.
 - Open **Visible traits** to compare descriptions drawn from the project’s breed dataset.
-- In **Field notebook**, select a breed or choose **Unknown breed**, add an observation, and optionally attach a JPEG, PNG, or WebP photo up to 5 MB. Breed selection is manual.
+- In **Field notebook**, select a breed or choose **Unknown breed**, add an observation, and optionally attach a JPEG, PNG, or WebP photo up to 5 MB. Uploading a photo runs the breed classifier locally. Review its suggestion or choose a breed manually.
 - Photos are resized on the device. Entries persist in browser storage for that site and browser profile. You can delete individual entries. Clearing site data clears the notebook.
+
+## Photo identification
+
+Choose a JPEG, PNG, or WebP in the field notebook. On first use the browser downloads approximately 67 MB of model and runtime files. The photo stays on the device. The classifier compares 16 supported cattle and buffalo breeds. Predictions below the model's 0.45 softmax threshold appear as **Unsure**. Model scores can be high for unsupported animals, and accuracy on farm photos has not been established.
+
+The public site uses the fine-tuned ConvNeXt-Tiny ONNX model from [thearyansingh/cattle-breed-classifier](https://huggingface.co/thearyansingh/cattle-breed-classifier/tree/bdd6c428dff0572d3e8b4e265af9279d4532751c) (MIT). Large weight tensors are stored in float16 and cast back to float32 for inference. The browser centre-crops the image and applies the published ImageNet normalisation and label order. Inference uses [ONNX Runtime Web 1.20.1](https://github.com/microsoft/onnxruntime/tree/v1.20.1) (MIT).
+
+Photo smoke checks use the Gir bull pictured on this site and the [Bhadawari sample photo](https://huggingface.co/vishnuamar/cattle-breed-classifier/blob/main/Bhadawari_sample.jpg). These examples check the whole upload workflow; field accuracy requires a separate evaluation.
 
 ## Run the public site
 

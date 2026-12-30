@@ -11,6 +11,7 @@
     <title>PashuPehchan • Livestock field guide</title>
     <link rel="stylesheet" href="assets/site.css" />
     <script defer src="assets/site.js"></script>
+    <script type="module" src="assets/identify.js"></script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -18,7 +19,7 @@
       <a class="brand" href="#home">Pashu<span>Pehchan</span></a>
       <nav aria-label="Primary">
         <a href="#library">Breed library</a
-        ><a href="#notebook">Field notebook</a>
+        ><a href="#notebook">Identify &amp; record</a>
       </nav>
     </header>
     <main id="content">
@@ -66,10 +67,21 @@
         <p class="eyebrow">Personal records</p>
         <h2 id="note-title">Field notebook</h2>
         <p>
-          Record a breed you recognise or mark it as unknown. Entries and photos
-          stay in this browser. Clearing site data removes them.
+          Upload a clear photo of one cow or buffalo for a breed suggestion. You
+          can review or change it before saving. Entries and photos stay in this
+          browser. Clearing site data removes them.
         </p>
         <form id="entry">
+          <label
+            >Photo (optional, up to 5 MB)<input
+              type="file"
+              id="photo"
+              accept="image/jpeg,image/png,image/webp"
+          /></label>
+          <p id="prediction" role="status">
+            Photo identification covers 16 breeds. The first photo loads about
+            65 MB of model files.
+          </p>
           <label
             >Breed observed<select required id="breed">
               <option>Unknown breed</option>
@@ -84,11 +96,6 @@
               rows="3"
               placeholder="What did you observe?"
             ></textarea></label
-          ><label
-            >Photo (optional, up to 5 MB)<input
-              type="file"
-              id="photo"
-              accept="image/jpeg,image/png,image/webp" /></label
           ><button class="primary">Save observation</button>
         </form>
         <p id="message" role="status"></p>
