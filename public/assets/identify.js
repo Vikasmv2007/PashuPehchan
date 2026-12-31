@@ -22,7 +22,7 @@ async function loadEngine() {
   return { ort, session, labels };
 }
 
-async function pixels(file) {
+async function pixels(file, fullFrame = false) {
   const bitmap = await createImageBitmap(file);
   try {
     const canvas = document.createElement("canvas");
@@ -32,10 +32,10 @@ async function pixels(file) {
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(
       bitmap,
-      (bitmap.width - side) / 2,
-      (bitmap.height - side) / 2,
-      side,
-      side,
+      fullFrame ? 0 : (bitmap.width - side) / 2,
+      fullFrame ? 0 : (bitmap.height - side) / 2,
+      fullFrame ? bitmap.width : side,
+      fullFrame ? bitmap.height : side,
       0,
       0,
       224,
@@ -45,6 +45,20 @@ async function pixels(file) {
   } finally {
     bitmap.close();
   }
+}
+
+async function infer(rgba, ort, session, labels) {
+  const area = 224 * 224;
+  const input = new Float32Array(3 * area);
+  for (let channel = 0; channel < 3; channel++)
+    for (let i = 0; i < area; i++)
+      input[channel * area + i] =
+        (rgba[i * 4 + channel] / 255 - labels.mean[channel]) /
+        labels.std[channel];
+  const outputs = await session.run({
+    [session.inputNames[0]]: new ort.Tensor("float32", input, [1, 3, 224, 224]),
+  });
+  return Array.from(outputs[session.outputNames[0]].data);
 }
 
 breed.addEventListener("change", () => {
@@ -79,22 +93,16 @@ photo.addEventListener("change", async () => {
     const { ort, session, labels } = await engine;
     if (current !== revision) return;
     status.textContent = "Identifying the breed…";
-    const area = 224 * 224;
-    const input = new Float32Array(3 * area);
-    for (let channel = 0; channel < 3; channel++)
-      for (let i = 0; i < area; i++)
-        input[channel * area + i] =
-          (rgba[i * 4 + channel] / 255 - labels.mean[channel]) /
-          labels.std[channel];
-    const outputs = await session.run({
-      [session.inputNames[0]]: new ort.Tensor(
-        "float32",
-        input,
-        [1, 3, 224, 224],
-      ),
-    });
+    const logits = await infer(rgba, ort, session, labels);
     if (current !== revision) return;
-    const logits = Array.from(outputs[session.outputNames[0]].data);
+    if (labels.classes[logits.indexOf(Math.max(...logits))] === "gir") {
+      const fullFrame = await pixels(file, true);
+      if (current !== revision) return;
+      const second = await infer(fullFrame, ort, session, labels);
+      if (current !== revision) return;
+      for (let i = 0; i < logits.length; i++)
+        logits[i] = (logits[i] + second[i]) / 2;
+    }
     const max = Math.max(...logits);
     const sum = logits.reduce(
       (total, value) => total + Math.exp(value - max),
