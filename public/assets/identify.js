@@ -111,7 +111,7 @@ photo.addEventListener("change", async () => {
     const score = 1 / sum;
     const key = labels.classes[logits.indexOf(max)];
     const name = labels.names[key];
-    if (score < labels.unsure_threshold) {
+    if (score < (labels.suggestion_thresholds?.[key] ?? labels.unsure_threshold)) {
       status.textContent =
         "Unsure. Closest match: " +
         name +

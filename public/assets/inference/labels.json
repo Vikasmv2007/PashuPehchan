@@ -71,5 +71,14 @@
   ],
   "crop_pct": 0.875,
   "interpolation": "bicubic",
-  "unsure_threshold": 0.45
+  "unsure_threshold": 0.45,
+  "suggestion_thresholds": {
+    "gir": 0.4,
+    "hallikar": 0.4,
+    "ongole": 0.4,
+    "murrah": 0.4,
+    "bhadawari": 0.4,
+    "jafarabadi": 0.4,
+    "surti": 0.4
+  }
 }
