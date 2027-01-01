@@ -31,11 +31,22 @@ function showBreeds() {
         element("summary", "Visible traits"),
         element("p", breed.traits),
       );
+      const reference = element("details", "");
+      reference.append(
+        element("summary", "Milk yield, care and value"),
+        element("p", "Typical milk yield: " + breed.milk),
+        element("p", breed.care),
+        element(
+          "p",
+          "Indicative value from the project dataset: " + breed.value,
+        ),
+      );
       card.append(
         element("p", breed.type, "eyebrow"),
         element("h3", breed.name),
         element("p", breed.region),
         details,
+        reference,
       );
       return card;
     }),
@@ -54,13 +65,45 @@ function showEntries() {
     container.append(
       element("p", "Your first saved observation will appear here."),
     );
-  for (const record of records) {
+  const query = byId("record-query").value.trim().toLowerCase();
+  const matches = records.filter((r) =>
+    [r.breed, r.location, r.notes].join(" ").toLowerCase().includes(query),
+  );
+  const animalGroup = (r) =>
+    r.animalType || breeds.find((b) => b.name === r.breed)?.type;
+  const scores = records.map((r) => r.modelScore).filter(Number.isFinite);
+  byId("record-summary").textContent = [
+    records.length + " total",
+    records.filter((r) => animalGroup(r) === "cattle").length + " cattle",
+    records.filter((r) => animalGroup(r) === "buffalo").length + " buffalo",
+    ...(scores.length
+      ? [
+          "Average saved model score: " +
+            Math.round(
+              (100 * scores.reduce((a, b) => a + b, 0)) / scores.length,
+            ) +
+            "%",
+        ]
+      : []),
+  ].join(" · ");
+  if (records.length && !matches.length)
+    container.append(element("p", "No matching observations."));
+  for (const record of matches) {
     const card = element("article", "");
     card.append(
       element("p", new Date(record.date).toLocaleDateString(), "meta"),
       element("h3", record.breed),
     );
     if (record.location) card.append(element("p", record.location, "meta"));
+    if (record.age != null)
+      card.append(element("p", "Age: " + record.age + " years"));
+    if (Number.isFinite(record.modelScore))
+      card.append(
+        element(
+          "p",
+          "Model score: " + Math.round(record.modelScore * 100) + "%",
+        ),
+      );
     card.append(element("p", record.notes));
     if (record.photo) {
       const image = new Image();
@@ -120,6 +163,13 @@ byId("entry").addEventListener("submit", async (event) => {
       id: crypto.randomUUID(),
       date: new Date().toISOString(),
       breed: byId("breed").value,
+      age: byId("age").value === "" ? null : byId("age").valueAsNumber,
+      animalType:
+        byId("breed").dataset.animalType ||
+        breeds.find((b) => b.name === byId("breed").value)?.type,
+      modelScore: byId("breed").dataset.score
+        ? Number(byId("breed").dataset.score)
+        : null,
       location: byId("location").value.trim(),
       notes,
       photo: await preview(byId("photo").files[0]),
@@ -140,6 +190,28 @@ byId("entry").addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+let previewUrl;
+function updatePreview(file) {
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  const image = byId("upload-preview");
+  image.hidden = true;
+  image.removeAttribute("src");
+  previewUrl = null;
+  if (
+    file &&
+    file.size <= 5000000 &&
+    ["image/png", "image/jpeg", "image/webp"].includes(file.type)
+  ) {
+    previewUrl = URL.createObjectURL(file);
+    image.src = previewUrl;
+    image.hidden = false;
+  }
+}
+byId("photo").addEventListener("change", () =>
+  updatePreview(byId("photo").files[0]),
+);
+byId("entry").addEventListener("reset", () => updatePreview(null));
+byId("record-query").oninput = showEntries;
 byId("group").onchange = showBreeds;
 byId("query").oninput = showBreeds;
 window.addEventListener("storage", (event) => {
@@ -161,6 +233,7 @@ fetch("assets/breeds.json")
     for (const breed of breeds)
       byId("breed").add(new Option(breed.name, breed.name));
     showBreeds();
+    showEntries();
   })
   .catch(() => {
     byId("count").textContent =

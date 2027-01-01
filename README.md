@@ -19,6 +19,12 @@ The public site uses the fine-tuned ConvNeXt-Tiny ONNX model from [thearyansingh
 
 Photo smoke checks use the Gir bull pictured on this site and the [Bhadawari sample photo](https://huggingface.co/vishnuamar/cattle-breed-classifier/blob/main/Bhadawari_sample.jpg). These examples check the whole upload workflow; field accuracy requires a separate evaluation.
 
+## Earlier project versions
+
+This repository contains the public field guide and the local Flask prototype. The notebook supports photo previews, age, searchable observations and submission counts. Breed profiles include the original dataset’s milk yield, care notes and indicative value.
+
+The original MySQL project is preserved in [the packaged snapshot](https://github.com/Vikasmv2007/PashuPehchan/tree/legacy/PashuPehchanFinal) and [the loose-file snapshot](https://github.com/Vikasmv2007/PashuPehchan/tree/legacy/PashuPehchan2).
+
 ## Run the public site
 
 From the repository root, run `python -m http.server 8180 --directory public` and open <http://localhost:8180>. The site uses plain HTML, CSS, and JavaScript. Breed profiles are in `public/assets/breeds.json`.

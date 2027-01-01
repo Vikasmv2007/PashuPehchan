@@ -62,14 +62,20 @@ async function infer(rgba, ort, session, labels) {
 }
 
 breed.addEventListener("change", () => {
+  delete breed.dataset.score;
+  delete breed.dataset.animalType;
   revision++;
   status.textContent = "Breed selected manually.";
 });
 photo.form.addEventListener("reset", () => {
+  delete breed.dataset.score;
+  delete breed.dataset.animalType;
   revision++;
   status.textContent = initialText;
 });
 photo.addEventListener("change", async () => {
+  delete breed.dataset.score;
+  delete breed.dataset.animalType;
   const current = ++revision;
   const file = photo.files[0];
   breed.value = "Unknown breed";
@@ -111,7 +117,9 @@ photo.addEventListener("change", async () => {
     const score = 1 / sum;
     const key = labels.classes[logits.indexOf(max)];
     const name = labels.names[key];
-    if (score < (labels.suggestion_thresholds?.[key] ?? labels.unsure_threshold)) {
+    if (
+      score < (labels.suggestion_thresholds?.[key] ?? labels.unsure_threshold)
+    ) {
       status.textContent =
         "Unsure. Closest match: " +
         name +
@@ -122,6 +130,9 @@ photo.addEventListener("change", async () => {
     if (![...breed.options].some((option) => option.value === selection))
       breed.add(new Option(selection, selection));
     breed.value = selection;
+    breed.dataset.score = String(score);
+    breed.dataset.animalType =
+      labels.types[key] === "cow" ? "cattle" : "buffalo";
     status.textContent =
       "Suggested breed: " +
       name +

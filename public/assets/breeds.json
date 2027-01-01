@@ -3,84 +3,126 @@
     "name": "Bhadawari",
     "type": "buffalo",
     "region": "UP (Agra, Etawah), MP (Gwalior)",
-    "traits": "Copper/brown tinge body, light-colored chevrons, small-medium size, extremely high milk fat (13%), drought-hardy"
+    "traits": "Copper/brown tinge body, light-colored chevrons, small-medium size, extremely high milk fat (13%), drought-hardy",
+    "milk": "5–7 litres/day",
+    "care": "Low-input breed – survives on coarse roughage. Supplement with linseed for coat health. Ideal for small marginal farmers.",
+    "value": "Estimated ₹40,000–₹90,000 per animal. Highest butterfat content of any buffalo (13%). Prized for pure desi ghee making."
   },
   {
     "name": "Deoni",
     "type": "cattle",
     "region": "Karnataka–Maharashtra border (Bidar, Latur)",
-    "traits": "White body with black patches on face/legs (similar to Holstein coloring), medium size, dual-purpose, gentle nature"
+    "traits": "White body with black patches on face/legs (similar to Holstein coloring), medium size, dual-purpose, gentle nature",
+    "milk": "6–9 litres/day",
+    "care": "Supplement with cotton seed cake during lactation. Regular FMD vaccination. Suitable for semi-arid Deccan plateau conditions.",
+    "value": "Estimated ₹35,000–₹75,000 per animal. Good dual-purpose breed for small farmers in Deccan region."
   },
   {
     "name": "Gir",
     "type": "cattle",
     "region": "Gujarat, Rajasthan, Maharashtra",
-    "traits": "Prominent forehead, pendulous ears, deep red/yellow coat, long curved horns, large dewlap, well-adapted to tropical heat"
+    "traits": "Prominent forehead, pendulous ears, deep red/yellow coat, long curved horns, large dewlap, well-adapted to tropical heat",
+    "milk": "10–16 litres/day",
+    "care": "Provide shaded shelter during summer. Feed quality green fodder + dry roughage. Regular deworming every 3 months. Ideal stocking density: 2–3 animals per acre.",
+    "value": "Estimated ₹60,000–₹1,50,000 per animal. A2 milk fetches premium price. High export demand for semen and embryos globally."
   },
   {
     "name": "Hallikar",
     "type": "cattle",
     "region": "Karnataka (Hassan, Tumkur)",
-    "traits": "Sharp forward-pointing horns, compact build, light grey, highly energetic, fastest Indian draft breed, nimble on rocky terrain"
+    "traits": "Sharp forward-pointing horns, compact build, light grey, highly energetic, fastest Indian draft breed, nimble on rocky terrain",
+    "milk": "2–4 litres/day",
+    "care": "Needs ample exercise – avoid confined stalls. Feed jowar straw + green fodder. Used for fast cart-pulling; maintain hoof health.",
+    "value": "Estimated ₹40,000–₹80,000 per animal. Celebrated racing and draft breed of Karnataka. Cultural significance in Kambala races."
   },
   {
     "name": "Jaffarabadi",
     "type": "buffalo",
     "region": "Saurashtra region of Gujarat (Gir Forest area)",
-    "traits": "Largest Indian buffalo breed, massive body (600–800 kg), heavy downward-curving horns, black skin, excellent milk fat"
+    "traits": "Largest Indian buffalo breed, massive body (600–800 kg), heavy downward-curving horns, black skin, excellent milk fat",
+    "milk": "10–15 litres/day",
+    "care": "Requires large space and heavy feed (20+ kg fodder). Regular mineral supplementation for bone health. Ideal for large-scale dairy farms.",
+    "value": "Estimated ₹1,00,000–₹3,00,000 per animal. Prestigious breed; stud bulls command high price. Premium paneer and khoa production."
   },
   {
     "name": "Kankrej",
     "type": "cattle",
     "region": "Kutch and Banaskantha (Gujarat)",
-    "traits": "Silver/iron-grey coat, large lyre-shaped horns, massive body, very powerful draft animal, known for stamina"
+    "traits": "Silver/iron-grey coat, large lyre-shaped horns, massive body, very powerful draft animal, known for stamina",
+    "milk": "6–8 litres/day",
+    "care": "Feed high-protein ration during work season. Hoof care important – trim regularly. Suitable for deep black-soil ploughing.",
+    "value": "Estimated ₹50,000–₹1,20,000 per animal. Premium draft breed. Strong demand in Gujarat for sugarcane farming."
   },
   {
     "name": "Murrah",
     "type": "buffalo",
     "region": "Haryana (Rohtak, Hisar), Punjab, Delhi",
-    "traits": "Jet black body, tightly coiled (corkscrew) horns, bulky frame, high milk fat (7–8%), short legs, massive udder"
+    "traits": "Jet black body, tightly coiled (corkscrew) horns, bulky frame, high milk fat (7–8%), short legs, massive udder",
+    "milk": "15–25 litres/day",
+    "care": "High-input breed – needs 15–18 kg green fodder + 4–5 kg concentrate daily. Regular bathing/wallowing essential. Keep cool in summer. Prone to mastitis – daily udder hygiene.",
+    "value": "Estimated ₹80,000–₹2,50,000 per animal. World-record milk producer among buffaloes. Premium ghee production."
   },
   {
     "name": "Nagpuri",
     "type": "buffalo",
     "region": "Vidarbha region, Maharashtra",
-    "traits": "Black body, white markings, long backward-curving horns, medium build, well-adapted to dry Deccan conditions"
+    "traits": "Black body, white markings, long backward-curving horns, medium build, well-adapted to dry Deccan conditions",
+    "milk": "6–9 litres/day",
+    "care": "Provide ample water during dry months (May–June). Neem leaf browse helps as natural dewormer. Good for orange-orchard farm integration.",
+    "value": "Estimated ₹45,000–₹1,00,000 per animal. Popular in Maharashtra rural dairies. Used for milk and draft in Vidarbha."
   },
   {
     "name": "Nili-Ravi",
     "type": "buffalo",
     "region": "Punjab (Ferozepur, Amritsar) – trans-border breed",
-    "traits": "Black body, white markings on forehead/face/legs/tail tip, large size, wall-eye (blue iris), pendulous ears"
+    "traits": "Black body, white markings on forehead/face/legs/tail tip, large size, wall-eye (blue iris), pendulous ears",
+    "milk": "12–18 litres/day",
+    "care": "Feed nutrient-dense ration including mustard cake. Keep near water bodies for wallowing. Eye health monitoring important (white-eye trait).",
+    "value": "Estimated ₹75,000–₹2,00,000 per animal. Second-best milk producer after Murrah. Strong in Punjab cooperative dairies."
   },
   {
     "name": "Ongole",
     "type": "cattle",
     "region": "Andhra Pradesh (Guntur district)",
-    "traits": "Large white/grey frame, pronounced hump, long pendulous ears, extreme heat tolerance, muscular build"
+    "traits": "Large white/grey frame, pronounced hump, long pendulous ears, extreme heat tolerance, muscular build",
+    "milk": "4–6 litres/day",
+    "care": "Excellent forager – low feed cost. Provide 40–50 litres water daily. Annual dipping for tick control. Ideal for low-input farming systems.",
+    "value": "Estimated ₹60,000–₹1,50,000 per animal. Global export to Brazil and USA as beef-dairy cross. Strong demand for draft."
   },
   {
     "name": "Red Sindhi",
     "type": "cattle",
     "region": "Sindh region, Punjab, Rajasthan",
-    "traits": "Deep red coat, short-stout build, medium size, tick-resistant skin, adapts well to poor feed conditions"
+    "traits": "Deep red coat, short-stout build, medium size, tick-resistant skin, adapts well to poor feed conditions",
+    "milk": "8–12 litres/day",
+    "care": "Can thrive on low-quality roughage. Supplement with mineral mix in dry seasons. Ideal for smallholder farmers with limited resources.",
+    "value": "Estimated ₹40,000–₹90,000 per animal. Highly valued in developing countries. Used in crossbreeding for tropical dairy."
   },
   {
     "name": "Sahiwal",
     "type": "cattle",
     "region": "Punjab (Pakistan border region), Haryana, UP",
-    "traits": "Reddish-brown coat, loose skin, short horns, calm temperament, high heat tolerance, excellent milk fat (5%)"
+    "traits": "Reddish-brown coat, loose skin, short horns, calm temperament, high heat tolerance, excellent milk fat (5%)",
+    "milk": "12–20 litres/day",
+    "care": "Requires high-energy diet during lactation. Avoid extreme cold – use jute covers in winter. Annual vaccination for FMD, BQ, HS. Provide mineral blocks.",
+    "value": "Estimated ₹80,000–₹2,00,000 per animal. Best A2 milk producer. Suited for crossbreeding programs."
   },
   {
     "name": "Surti",
     "type": "buffalo",
     "region": "Gujarat (Surat, Vadodara, Kheda)",
-    "traits": "Rust-brown/silver-black coat, two white chevron marks on neck, medium size, V-shaped horns, calm temperament"
+    "traits": "Rust-brown/silver-black coat, two white chevron marks on neck, medium size, V-shaped horns, calm temperament",
+    "milk": "8–12 litres/day",
+    "care": "Thrives in riverine/flood-prone areas. Feed paddy straw + groundnut cake. Excellent swimmer – do not confine near steep banks.",
+    "value": "Estimated ₹50,000–₹1,20,000 per animal. Popular in Gujarat dairy cooperatives (Amul network). Good butter fat content (8%)."
   },
   {
     "name": "Tharparkar",
     "type": "cattle",
     "region": "Rajasthan (Thar Desert), Gujarat",
-    "traits": "White/grey coat, medium size, lyre-shaped horns, extremely drought-tolerant, long legs, efficient water metabolism"
+    "traits": "White/grey coat, medium size, lyre-shaped horns, extremely drought-tolerant, long legs, efficient water metabolism",
+    "milk": "8–10 litres/day",
+    "care": "Drought-adapted — minimal water requirements. Thrives on sparse desert vegetation. Protect from cold desert nights. Avoid waterlogged areas.",
+    "value": "Estimated ₹35,000–₹80,000 per animal. Excellent for arid zone dairy farming. Dual-purpose (milk + draft)."
   }
 ]

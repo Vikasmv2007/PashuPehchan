@@ -78,6 +78,12 @@
               id="photo"
               accept="image/jpeg,image/png,image/webp"
           /></label>
+          <img
+            id="upload-preview"
+            class="entry-photo"
+            alt="Selected animal photo"
+            hidden
+          />
           <p id="prediction" role="status">
             Photo identification covers 16 breeds. The first photo loads about
             65 MB of model files.
@@ -88,6 +94,13 @@
             </select></label
           ><label
             >Location (optional)<input id="location" maxlength="120" /></label
+          ><label
+            >Age in years (optional)<input
+              id="age"
+              type="number"
+              min="0"
+              max="30"
+              step="any" /></label
           ><label
             >Observation<textarea
               id="notes"
@@ -100,6 +113,13 @@
         </form>
         <p id="message" role="status"></p>
         <h3>Saved observations</h3>
+        <p id="record-summary"></p>
+        <label
+          >Search observations<input
+            id="record-query"
+            type="search"
+            placeholder="Breed, location or note"
+        /></label>
         <div id="entries"></div>
       </section>
     </main>
